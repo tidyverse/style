@@ -1,0 +1,39 @@
+# Containers
+
+## Concept
+
+> **All credit** for the #concept section goes to [**Center for High Throughput Computing (CHTC) from University of Wisconsin-Madison**](https://chtc.cs.wisc.edu), as the following sections have been [**copied**]{.underline} from [https://chtc.cs.wisc.edu/uw-research-computing/software-overview-htc/#container-overview](#0) on November 30th, 2026.
+
+### **What is a container?**
+
+*"A container is a standard unit of software that packages up code and all its dependencies so the application runs quickly and reliably from one computing environment to another."* -- [Docker](https://www.docker.com/resources/what-container/)
+
+A container is a portable, self-contained operating system and can be easily executed on different computers regardless of their operating systems or programs. When building the container you can choose the operating system you want to use, and can install programs as if you were the owner of the computer.
+
+![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/container-analogy-infographic1-opt-1200.WEBP){alt=""}
+
+As an analogy, you could consider a container to be like a camping backpack. Every time you plan to use it, you will need a standard set of gear, which you could pre-pack. Other items, like maps, food, or fuel would depend on where you're going, but you would still have access to the standard gear.
+
+In the same way, you build a container image by installing your software and any additional dependencies. Jobs that use containers can differ in their tasks or data, but they still have access to the installed software and environment.
+
+![](https://chtc.cs.wisc.edu/images/nextImageExportOptimizer/container-analogy-infographic2-opt-1200.WEBP){alt=""}
+
+While there are some caveats, containers are useful for deploying software on shared computing systems like CHTC, where you do not have permission to install programs directly.
+
+*"You can build a container using Apptainer on your laptop, and then run it on many of the largest HPC clusters in the world, local university or company clusters, a single server, in the cloud, or on a workstation down the hall."* -- [Apptainer](https://apptainer.org/docs/user/main/introduction.html)
+
+> *What is a Container* ***Image***? 
+>
+> A "container image" is the persistent, on-disk copy of the container. When we talk about building or moving or distributing a container, we're actually talking about the file(s) that constitute the container. When a container is "running" or "executed", the container image is used to create the run time environment for executing the programs installed inside of it.
+
+#### **Why use containers?**
+
+We recognize that learning about containers is its own challenge! However, we have found in the long run, that containers provide the best long-term user experience when running jobs in CHTC, including:
+
+- a consistent environment no matter what computer your job runs on
+
+- a consistent environment with stable software versions (good for reproducibility)
+
+- ability to fully customize the software installation
+
+Our goal is to make finding or building your container as easy as possible, so you can have most of these benefits, without too much pain.

@@ -9,25 +9,28 @@ output:
 ---
 
 ## Introduction
+
 Seurat is a tool that combines various methods for quality control, analysis, and exploration of single-cell genomic data. Our lab is specifically interested in using Seurat as it works well with both of our main methodologies of single-cell and spatial transcriptomics. As a quick introduction, single-cell sequencing is a technique that allows researchers to examine the gene expression of individuals cells, as opposed to the traditional bulk methods that average the gene expression across a population of cells. This allows for a more detailed understanding of the heterogeneity within a sample, and can reveal insights into cell types, states, and functions that may be missed in bulk analyses.
 
 In this tutorial, we will focus on the analysis of single-cell RNA-seq (scRNA-seq) data using Seurat. The goal of this tutorial is to familiarize yourself with using Seurat and its standardised workflow. We will cover the following steps: quality control, normalisation, transformation & integration, clustering, and cell annotation. This tutorial is designed to be interactive, and it is encouraged that you attempt to write your own code with the instructions given before looking at the provided code snippet. When you see **INSTRUCTION:**, it will be accompanied by a `Show` button that will reveal the solution code snippet.
 
 ## Data overview
+
 The pre-processed data used in this tutorial is only available [here](https://universityhealthnetwork-my.sharepoint.com/:f:/r/personal/federico_gaiti_uhn_ca/Documents/GaitiLabShared/Dry%20Lab/seuratTutorialData/data?csf=1&web=1&e=og4MR3) through the shared Gaiti Lab OneDrive. Please download it and move it to the same folder as this tutorial/your own code. If you do not have access, please contact Dr. Federico Gaiti via Slack or email.
 
 The data is of scRNA-seq data from a study of hematopoietic bone marrow cells from mice at different stages of development (8 weeks and 2 years). The tutorial will focus on evaluating the transcriptomic differences between these two time points at single-cell resolution.
 
 ## Setup
+
 To begin, we will load the necessary libraries and set up the environment for our analysis. Please make sure you have the following packages installed: `Seurat`, `SeuratObject`, `Matrix`, `readr`, `dplyr`, `sctransform`, `usethis`, `stringr`, `networkD3`, `devtools`, `BiocManager` from CRAN, `DropletUtils`, `biomaRt`, `SingleR`, `celldex`, `scater` from Bioconductor, and `singleCellNet` from their Git repo. If you are running this tutorial on a Mac, please make sure that you have Xcode installed, as some of the packages require compilation. You can install Xcode from the App Store or by running `xcode-select --install` in the terminal.
 
 To make sure you have all the necessary packages installed, you can run the following code OR you can use the Dockerfile provided to build the environment needed. We recommend to use the Dockerfile, as the manual R installation of the packages can result in errors depending on your system configuration.
+
 ```{r wd, include=FALSE}
 library(knitr)
 knitr::opts_knit$set(root.dir = "tutorial")
 knitr::opts_chunk$set(echo = TRUE, fig.width = 10, fig.height = 5, out.width = "90%")
 ```
-
 
 ```{r setup, message=FALSE, warning=FALSE, collapse=FALSE}
 # Install CRAN packages
@@ -70,6 +73,7 @@ library(presto)
 ```
 
 If you choose to use the Dockerfile, you can build the image by running the following command in the terminal. You can change the `-e` argument to set your own password for the RStudio server. You can access the RStudio server by going to `http://localhost:8787` in your web browser and logging in with the username `rstudio` and the password you set.
+
 ```{r docker, eval=FALSE}
 docker build -t seurat-sc-tut .
 
@@ -99,16 +103,17 @@ head(tbm_control@assays, 5)
 ```
 
 ## Quality control
+
 The standard pre-processing workflow in Seurat consists using a few QC metrics that are commonly used. These include:
 
-* Number of unique genes detected in each cell
-  * Low-quality cells will often have very few genes
-  * Cell doublets or multiplets may have an unusually high number of genes
-* Total number of molecules detected within a cell
-  * Low-quality cells will often have very few molecules
-  * Cell doublets or multiplets may have an unusually high number of molecules
-* Percentage of reads that map to mitochondrial genes
-  * High percentage (>5-10%) of reads mapping to mitochondrial genes may indicate that the cell is stressed or dying
+- Number of unique genes detected in each cell
+  - Low-quality cells will often have very few genes
+  - Cell doublets or multiplets may have an unusually high number of genes
+- Total number of molecules detected within a cell
+  - Low-quality cells will often have very few molecules
+  - Cell doublets or multiplets may have an unusually high number of molecules
+- Percentage of reads that map to mitochondrial genes
+  - High percentage (\>5-10%) of reads mapping to mitochondrial genes may indicate that the cell is stressed or dying
 
 You can read more about the standard pre-processing workflow in Seurat [here](https://satijalab.org/seurat/articles/pbmc3k_tutorial#standard-pre-processing-workflow).
 
@@ -143,10 +148,10 @@ plot1 + plot2
 
 Using these plots, we can see that there are some cells with very low numbers of unique genes detected, as well as some cells with very high percentages of read mapping to mitochondrial genes. We will now go through the process of filtering out these low-quality cells from our dataset. The specific thresholds for filtering will depend on the characteristics of the dataset and the research question being addressed. For this tutorial, we will filter out the cells using the following thresholds:
 
-* Standard deviation = σ, median = M
-* Upper limit for `nFeature_RNA` and `nCount_RNA`: M + 3σ
-* Lower limit for `nCount_RNA`: 1000
-* Upper limit for `pct_mito`: 5%
+- Standard deviation = σ, median = M
+- Upper limit for `nFeature_RNA` and `nCount_RNA`: M + 3σ
+- Lower limit for `nCount_RNA`: 1000
+- Upper limit for `pct_mito`: 5%
 
 **INSTRUCTION:** Use the `subset()` function to filter out the low-quality cells from each dataset individually (NOT the merged one) with the thresholds mentioned above. Keep in mind that you may have to calculate the median and standard deviation of the `nFeature_RNA` and `nCount_RNA` metrics before applying the filtering criteria. Then, merge the two filtered datasets together again using the `merge()` function. Make sure to set the `add.cell.ids` argument to a vector of two strings that will be used to identify the two samples in the merged object.
 
@@ -213,6 +218,7 @@ Seurat::DimPlot(tbm_merged)
 ```
 
 ## Integration
+
 Let's now take a look at how to integrate the two datasets. Integration is a process that allows us to combine multiple datasets into a single dataset, in our case, the control and aged datasets. This is important because it allows us to jointly identify cell subpopulations across datasets, and to compare how each group of cells differs across conditions. This process is particularly relevant to datasets that you expect to share cell types, but may have been generated using different technologies or experimental conditions, but it is recommended to check whether integration is necessary regardless.
 
 First, we will visualise the data without integration to see how the two datasets cluster together. From this result, we can decide whether to run integration or not. Since we have already ran `SCTransform()` on the merged dataset and reduced using `RunPCA()`, no further normalization is required. We will run a UMAP to visualise how cells are clustering.
@@ -235,7 +241,7 @@ Seurat::DimPlot(tbm_merged, reduction = "umap.unintegrated", group.by = c("orig.
 tbm_merged[["RNA"]] <- SeuratObject::JoinLayers(tbm_merged[["RNA"]])
 ```
 
-In this UMAP, we can see that the two datasets are actually clustering together, suggesting that integration may not be necessary. However, if you do see a clear separation of cells by stimulation, it may be a good idea to run integration using the `IntegrateLayers()` function. This will allow us to identify shared cell populations across datasets, and to compare how each group of cells differs across conditions. 
+In this UMAP, we can see that the two datasets are actually clustering together, suggesting that integration may not be necessary. However, if you do see a clear separation of cells by stimulation, it may be a good idea to run integration using the `IntegrateLayers()` function. This will allow us to identify shared cell populations across datasets, and to compare how each group of cells differs across conditions.
 
 Example code of how you would do this is shown here:
 
@@ -255,6 +261,7 @@ Seurat::DimPlot(tbm_merged, reduction = "umap.integrated.cca", group.by = c("ori
 Previously in Seurat v4, integration was done using the `FindIntegrationAnchors()` and `IntegrateData()` functions. However, in Seurat v5, these functions have been deprecated and replaced with the `IntegrateLayers()` function. The new function is more efficient and allows for more flexibility in integrating multiple datasets. For more information on the differences between the two methods, please refer to the Seurat v5 documentation [here](https://satijalab.org/seurat/articles/seurat5_integration).
 
 ## Clustering
+
 While the previous sections have covered the basics of clustering, we will now go into more detail on how to perform clustering in Seurat. Clustering is a process that allows us to group cells together based on their gene expression profile, and visualised using unsupervised dimensionality reduction techniques such as UMAP or t-SNE. Between the two, UMAP is generally preferred as it provides a balance between preserving local and global structures, and is faster to compute. However, t-SNE can be useful for visualising high-dimensional data in a lower-dimensional space, and can be used to identify clusters that may not be apparent in UMAP. The choice of which method to use will depend on the specific characteristics of the dataset and the research question being addressed.
 
 For this tutorial, we will focus on setting the UMAP parameters to emphasise local structure, as we anticipate that small clusters of rare cell populations in the bone marrow will be easier to identify with local structure retained.
@@ -262,6 +269,7 @@ For this tutorial, we will focus on setting the UMAP parameters to emphasise loc
 We previously ran `RunPCA()` on the merged dataset, which is a necessary step before running UMAP since Seurat clusters cells based on their PCA scores. However, choosing how many principal components to use for clustering can be a challenging task. One way to determine the optimal number of principal components is to use an elbow plot, which ranks principal components based on the percentage of variance explained by each one.
 
 **INSTRUCTION:** Use the `ElbowPlot()` function to create an elbow plot for the merged dataset for the first 50 principal components.
+
 ```{r elbowplot, message=FALSE, warning=FALSE}
 Seurat::ElbowPlot(tbm_merged, ndims = 50)
 ```
@@ -298,6 +306,7 @@ tbm_merged <- Seurat::RunTSNE(tbm_merged, dims = 1:30)
 
 Seurat::DimPlot(tbm_merged, reduction = "tsne") + Seurat::DimPlot(tbm_merged, reduction = "umap")
 ```
+
 We can observe that with these changed parameters, both UMAP and t-SNE are encouraged to find smaller clusters of cells, which may be useful for identifying rare cell populations.
 
 Another downstream analysis that can be performed is to run differential expression analysis to identify positive and negative gene markers of each cluster. The `FindAllMarkers()` function automates this process for all clusters. Let's run this function on the merged dataset to identify the top 10 positive and negative gene markers for each cluster.
@@ -335,11 +344,13 @@ Seurat::FeaturePlot(tbm_merged, features = top5_cluster0, reduction = "umap")
 We can see that these gene markers are specially expressed in cluster 0, suggesting that they may be useful for identifying the cell type of this cluster. We can repeat this process for the other clusters to identify their gene markers and visualise their expression patterns.
 
 ## Cell annotation
+
 There are lots of annotation methods available for scRNA-seq data, broadly characterisable by their approach: statistical/correlation or machine learning. In this tutorial, we will try out two widely adopted methods: [SingleR](https://www.nature.com/articles/s41590-018-0276-y) and [SingleCellNet](https://www.sciencedirect.com/science/article/pii/S2405471219301991?via%3Dihub). SingleR is a statistical method that uses correlation to assign cell types based on reference datasets, while SingleCellNet is a machine learning method that uses a random forest classifier to assign cell types based on training datasets. Note that there are other popular methods available, such as CellTypist, which uses a logistic regression model to assign cell types based on reference datasets. Again, the choice of which method to use will depend on the specific characteristics of the dataset and the research question being addressed.
 
-The overall goal for this section is to find cell type annotations for the clusters identified in the previous section, and to visualise them on the UMAP. 
+The overall goal for this section is to find cell type annotations for the clusters identified in the previous section, and to visualise them on the UMAP.
 
 ### SingleR annotation
+
 SingleR uses a Spearman correlation coefficient to assign cell types based on reference datasets. When using it, there are a number of statistical tests that can be employed to identify differential expression between the query and reference datasets, such as the Wilcoxon rank-sum test, the t-test, and the likelihood ratio test. The choice of which test to use will depend on the specific characteristics of the dataset and the research question being addressed. For this tutorial, we will use the Wilcoxon rank-sum test, as it is generally favoured for its higher accuracy and sensitivity for rare cell types, with its speed being its main drawback.
 
 **INSTRUCTION:** Load the ImmGen reference dataset using `celldex::ImmGenData()` and save it as `immgen_ref`. Run `SingleR()` using the RNA expression matrix from `tbm_merged` as the test data, `immgen_ref` as the reference, and `immgen_ref$label.main` as the reference labels. Set `assay.type.test = 1` and `de.method = "wilcox"`, then save the output as `singler_prediction`. Display the classification scores using `plotScoreHeatmap()`.
@@ -374,6 +385,7 @@ Seurat::DimPlot(tbm_merged, reduction = "umap", group.by = c("singler_immgen"), 
 ```
 
 ### SingleCellNet annotation
+
 Instead of statistical tests to assign cell types, SingleCellNet uses a random forest classifier to assign cell types based on expression values of matched gene pairs across the query and reference datasets. To do this, we will train and validate the model and apply it to our query dataset.
 
 **INSTRUCTION:** Extract the `counts` layer from the SCT assay of `tbm_merged`, convert it to a matrix using `as.matrix()`, and save it as `query_set`. Then use `utils_loadObject()` to load the reference expression matrix and metadata from the two files below. Save these objects as `training_matrix` and `training_metadata`, respectively.
@@ -498,6 +510,7 @@ Seurat::DimPlot(tbm_merged, group.by = c("singlecellnet"), reduction = "umap", l
 We can see that the two annotation methods are slightly different, as the SingleR approach assigns more specific cell types, while the SingleCellNet approach assigns more generally. To compare the two methods, we can use a Sankey diagram to visualise the concordance between the two methods.
 
 ### Sankey network plot
+
 Using the Sankey plot, we can assess which cell types are concordant between the two methods, and which cell types are discordant. This can help us identify which cell types are more confidently assigned, and which cell types may require further investigation.
 
 **INSTRUCTION:** Create a data frame named `cell_matches` containing the SingleR and SingleCellNet annotations for each cell. Then add a column named `match` that combines the two labels with `"->"` between them, so that each pair of annotations can be counted together.
@@ -549,17 +562,18 @@ networkD3::sankeyNetwork(Links = stream_frame, Nodes = nodes,
 You can hover over each cell type to see where cells are being assigned to. From this, we can see that the two methods are largely concordant, with some discordance in the assignment of certain cell types. For example, the "B cells" from the SingleR approach largely correspond to "B cell" and "late pro-B cell" from the SingleCellNet approach. On the other hand, the "Macrophages" from the SingleR approach appear to correspond to multiple cell types from the SingleCellNet approach, suggesting that further investigation may be required to determine the true identity of these cells. Overall, this Sankey plot provides a useful visualisation of the concordance between the two annotation methods, and can help guide further analysis and interpretation of the data.
 
 ## Conclusion
+
 Thanks for following along with the tutorial! You should now understand the following:
 
-* Understand the main steps of a Seurat workflow for analysing single-cell RNA-seq data.
-* Inspect Seurat objects and access their gene expression data and cell metadata.
-* Assess cell quality using QC plots and filter cells using dataset-specific thresholds.
-* Normalise expression data using SCTransform() and assess whether cell cycle regression is needed.
-* Evaluate whether datasets require integration before downstream analysis.
-* Use PCA to select dimensions for neighbour detection, clustering, and visualisation.
-* Explore how clustering and UMAP parameters affect the identification and display of cell populations.
-* Identify cluster marker genes and visualise their expression.
-* Annotate cells using SingleR and train, validate, and apply a SingleCellNet classifier.
-* Compare annotation methods using UMAPs and a Sankey diagram, and identify assignments that need further investigation.
+- Understand the main steps of a Seurat workflow for analysing single-cell RNA-seq data.
+- Inspect Seurat objects and access their gene expression data and cell metadata.
+- Assess cell quality using QC plots and filter cells using dataset-specific thresholds.
+- Normalise expression data using SCTransform() and assess whether cell cycle regression is needed.
+- Evaluate whether datasets require integration before downstream analysis.
+- Use PCA to select dimensions for neighbour detection, clustering, and visualisation.
+- Explore how clustering and UMAP parameters affect the identification and display of cell populations.
+- Identify cluster marker genes and visualise their expression.
+- Annotate cells using SingleR and train, validate, and apply a SingleCellNet classifier.
+- Compare annotation methods using UMAPs and a Sankey diagram, and identify assignments that need further investigation.
 
 If you have any feedback or if you notice anything that needs a fix, please message Jeremy on Slack!

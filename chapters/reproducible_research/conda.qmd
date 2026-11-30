@@ -1,0 +1,114 @@
+# \[REQUIRED\] Installing & configuring Conda, Mamba and Micromamba (local + H4H)
+
+- [Installation](#installation)
+- [Local Devices MacOS](#local-devices-macos)
+
+## Installation {#installation}
+
+**Conda/mamba**
+
+``` shell
+curl -L -O "<https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$>(uname -m).sh"
+bash Miniforge3-$(uname)-$(uname -m).sh
+```
+
+**Micromamba**
+
+``` shell
+"${SHELL}" <(curl -L micro.mamba.pm)
+
+# You may need this: shell initialization
+eval "$(micromamba shell hook --shell zsh)"
+source ~/.zshrc
+# Bash equivalent
+eval "$(micromamba shell hook --shell bash)"
+source ~/.bashrc
+micromamba config set auto_activate_base true
+```
+
+> NOTE: micromamba is a more compact version of conda/mamba
+
+### Local Devices MacOS {#local-devices-macos}
+
+For MacOS users wit silicon/ARM chips, please set CONDA_SUBDIR as follows:
+
+``` shell
+# Only needed for MacOS users with Apple Silicon chip (Mxx)/ARM
+export CONDA_SUBDIR=osx-64
+export MAMBA_ROOT_PREFIX=~/micromamba
+micromamba shell init -s zsh
+```
+
+> This may be needed as not all R or Python packages are compatible with the silicon architecture.
+
+``` shell
+micromamba info
+# shoudl give something similar to
+       libmamba version : 2.9.0
+     micromamba version : 2.9.0
+           curl version : libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.69.0
+     libarchive version : libarchive 3.8.10 zlib/1.2.12 liblzma/5.8.4 bz2lib/1.0.8 liblz4/1.10.0 libzstd/1.5.7 expat/expat_2.7.4 CommonCrypto/system libb2/system
+       envs directories : /Users/<username>/micromamba/envs
+          package cache : /Users/<username>/micromamba/pkgs
+                          /Users/<username>/.mamba/pkgs
+            environment : base (active)
+           env location : /Users/<username>/micromamba
+      user config files : /Users/<username>/.mambarc
+ populated config files :
+       virtual packages : __unix=0=0
+                          __osx=27.0.1=0
+                          __archspec=1=x86_64
+               channels : https://conda.anaconda.org/conda-forge/noarch
+                          https://conda.anaconda.org/conda-forge/osx-64
+       base environment : /Users/<username>/micromamba
+               platform : osx-64
+```
+
+## Archive a conda environment
+
+ref: [conda.github.io/conda-pack](https://conda.github.io/conda-pack/)
+
+### Installation
+
+``` shell
+micromamba install conda-pack
+pip install conda-pack
+```
+
+### Usage
+
+if you install both R packages through
+
+1.  conda AND
+2.  in R with install.packages() / pak/ pacman etc.
+
+Then: `conda-pack` will use the versions listed in conda-meta, therefore delete the bioconductor and r jsons.
+
+``` shell
+CONDA_ENV_PATH=/cluster/home/t119972uhn/miniforge3/envs/r-4.3.3
+OUT_PATH=/cluster/projects/gaitigroup/Users/Joan/personalProjects/workspace/r433/r433.tar.gz
+# only if packages installed through conda and package managers in R
+cp -r ${CONDA_ENV_PATH}/conda-meta $HOME/conda-meta_backup
+rm ${CONDA_ENV_PATH}/conda-meta/bioconductor-*.json
+rm ${CONDA_ENV_PATH}/conda-meta/r-*.json
+
+# Pack your environment
+conda-pack -p $CONDA_ENV_PATH -o ${OUT_PATH}
+```
+
+### Containerize
+
+- [templates/apptainer/condaBase.def](templates/apptainer/condaBase.def)
+
+> For use on MacOS with the Silicon chips, see [instructions](https://github.com/GaitiLab/containers/blob/main/apptainer/README.md)
+
+``` shell
+# if run on the cluster
+# module load apptainer
+
+# build node required
+apptainer build condaBase.sif condaBase.def
+
+# Use container -> open's a shell
+apptainer run --cleanenv <my_env>.sif sh
+```

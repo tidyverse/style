@@ -1,0 +1,39 @@
+# Visual Studio Code
+
+1.  Install [VS Code](%5Bcode.visualstudio.com%5D(https://code.visualstudio.com))
+2.  Add VS Code to path, MacOS: command + shift + p -\> "Shell Command: Install 'code' command in PATH". This way you can use `code ${directory}` in the terminal to open that directory in VS Code.
+3.  Copy/download: [setup/Gaiti Lab.code-profile](setup/Gaiti%20Lab.code-profile)
+4.  Import profile: settings (bottom-left; wheel) -\> Profile
+
+<img src="https://file+.vscode-resource.vscode-cdn.net/Users/joankant/Desktop/gaitigroup/Users/Joan/inhouseRepos/GaitiLabToolBox/docs/image/setupVSCode/vsCodeProfilesConfig.png" alt="user-settings-dupl" width="400"/>
+
+5.  Configure the profile
+    1.  \[OPTIONAL\] Duplicate the Gaiti Lab profile, and rename as you wish, so you can further customize it. Duplicate by clicking the 3 horizontal dots
+    2.  Change paths accordingly in VS Code's settings.json (MacOS: command + shift + p -\> "Preferences: Open User Settings (JSON)"), see first JSON snippet below.
+    3.  The extension "TODO tree" uses `ripgrep`, if you need to install it, follow [ripgrep.dev/download](https://ripgrep.dev/download/)
+
+<img src="https://file+.vscode-resource.vscode-cdn.net/Users/joankant/Desktop/gaitigroup/Users/Joan/inhouseRepos/GaitiLabToolBox/docs/image/setupVSCode/duplicateProfiles.png" alt="user-settings-dupl" width="300"/>
+
+``` json
+{
+ "python.defaultInterpreterPath": "/Users/joankant/.local/share/mamba/bin/python",
+ "r.executablePath": "/Users/joankant/.local/share/mamba/bin/R",
+ "r.rpath.mac": "/Users/joankant/.local/share/mamba/bin/R",
+ "todo-tree.ripgrep.ripgrep": "/opt/homebrew/bin/rg",
+ "nextflow.java.home": "/opt/homebrew/opt/openjdk@23",
+}
+```
+
+```
+4. [OPTIONAL] By default the GaitiLab profile uses Fira Code as font, which can be downloaded here: [github.com/tonsky/firacode](https://github.com/tonsky/firacode) if you don't want to use this, reset/remove these settings.
+```
+
+``` json
+{
+  "terminal.integrated.fontFamily": "Fira Code",
+  "editor.codeLensFontFamily": "Fira Code",
+  "editor.fontFamily": "FiraCode-Retina"
+}
+```
+
+6.  Configuring linters (see [R linters](docs/r.md))

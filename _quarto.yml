@@ -33,6 +33,14 @@ book:
   - part: Reproducible Research
     chapters:
     - chapters/reproducible_research/git.qmd
+    - chapters/reproducible_research/containers.qmd
+
+  - part: "Omics Analyses"
+    chapters:
+    - chapters/omics_analyses/overview.qmd
+    - chapters/omics_analyses/seurat_sc_tutorial.qmd
+
+
 
 format:
   html:

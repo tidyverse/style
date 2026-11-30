@@ -1,0 +1,80 @@
+# Gaiti Lab CompBio Stack
+
+> Keep in mind **square** **brackets** with 'RECOMMENDED', 'REQUIRED' or 'OPTIONAL' and **normal** **brackets** with 'H4H' or 'local'
+
+## Table of Contents
+
+- [How to setup](#how-to-setup)
+- [Our full stack](#our-full-stack)
+
+## \[COMING SOON\] How to setup
+
+- [Local](#local)
+- [H4H](#h4h)
+
+### Local {#local}
+
+1.  Setup up connecting to H4H
+
+    1.  [How to login on H4H passwordless using an SSH key](https://gaitilabworkspace.slack.com/docs/T02MWKPSYR1/F0C9K7ZPC05)
+    2.  [How to mount an H4H drive to a local machine](https://gaitilabworkspace.slack.com/docs/T02MWKPSYR1/F0CAK1W0HPS)
+
+2.  [Install & configure VS Code](docs/setupVSCode.md)
+
+3.  [Install & Set up Git](docs/githubAndGit.md)
+
+4.  [Install and configure conda](docs/setupConda.md)
+
+5.  [Install packages](docs/setupPkgs.md)
+
+### H4H {#h4h}
+
+1.  [Install and configure conda](docs/setupConda.md)
+2.  Setup `.bashrc`, see [templates/configs/.bashrc](templates/configs/.bashrc)
+3.  [Install packages](docs/setupPkgs.md)
+4.  [Create a project](docs/createNewProject.md)
+
+## Our Full Stack {#our-full-stack}
+
+- [Terminal](#terminal)
+- [Conda, Mamba & Micromamba](#conda-mamba--micromamba)
+- [Pipeline Managers](#pipeline-managers)
+
+### Terminal {#terminal}
+
+- [ghostty](https://ghostty.org/download)
+- [ohmyz.sh](https://ohmyz.sh) (zsh) or [ohmybash](https://ohmybash.github.io) (bash)
+- See [configs](templates/configs)
+
+### Conda, Mamba & Micromamba
+
+- See also [setupEnv.md](docs/setupEnv.md)
+
+### Pipeline Managers {#pipeline-managers}
+
+- [Nextflow](https://www.nextflow.io)
+- [Snakemake](https://snakemake.readthedocs.io/en/stable/)
+
+### Coding Languages
+
+- [R](docs/r.md)
+- Python
+
+### Containers (Apptainer/Singularity & Docker)
+
+- See [GaitiLab/containers](https://github.com/GaitiLab/containers)
+
+### GitHub & Git
+
+- Git is a version control system software that can be used to track the versions of your files (especially small files, such as R and Python scripts) and is used on GitHub.
+- See more: [GitHub and Git](docs/githubAndGit.md)
+
+### Code Editor
+
+- \[RECOMMENDED\] [VS Code](docs/setupVSCode.md)
+- [Posit/Rstudio](https://posit.co/products/open-source/rstudio)
+
+### Other
+
+- [Vorssaint](https://github.com/vorssaint/vorssaint-utils) (MacOS only)
+  - Free and open-source macOS menu bar toolkit.

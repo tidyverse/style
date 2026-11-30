@@ -1,0 +1,7 @@
+# Quality Control in Omics Analyses
+
+-
+
+- Doublet detection (scDblFinder)
+
+- Ambient RNA detection

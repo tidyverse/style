@@ -1,0 +1,5 @@
+# Quality Omics Analyses
+
+## scRNAseq
+
+- [Seurat Single-cell RNAseq Tutorial](chapters/omics_analyses/seurat_sc_tutorial.qmd)

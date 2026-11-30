@@ -1,0 +1,23 @@
+# Git & GitHub
+
+- [Getting Started](#Getting-Started)
+- [Best Practices](#Best-Practices)
+
+## Getting Started {#getting-started}
+
+If you’re new to Git and GitHub, please check out these resources/tutorials.
+
+https://docs.github.com/en/get-started/quickstart/hello-world
+
+- https://docs.github.com/en/get-started/getting-started-with-git
+- https://book.the-turing-way.org/reproducible-research/vcs/vcs-git-general#general-information-about-git
+- https://book.the-turing-way.org/reproducible-research/vcs/vcs-resources#resources
+- https://www.freecodecamp.org/news/introduction-to-git-and-github/
+- https://www.coursera.org/learn/getting-started-with-git-and-github
+- https://rogerdudler.github.io/git-guide/
+- https://nceas.github.io/oss-lessons/version-control/4-getting-started-with-git-in-RStudio.html
+
+## Best Practices {#best-practices}
+
+- https://daily.dev/blog/git-best-practices-effective-source-control-management
+- https://gist.github.com/luismts/495d982e8c5b1a0ced4a57cf3d93cf6

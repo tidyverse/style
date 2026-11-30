@@ -1,0 +1,85 @@
+# Installing Packages
+
+## \[REQUIRED\] Installing reproducibility packages (H4H)
+
+- `rig` for switching R-versions (#Rig)
+- `rv` for R-package management (#Rv)
+
+### For existing projects
+
+For **existing** code bases, you can use the snippet
+
+``` r
+# ==== Script Information =======================================================
+# Author(s):
+# Created: 2026-10-29
+# Last updated:
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Project:
+# Script Name: scratch.R
+# Work directory: /Users/joankant/Desktop/gaitigroup/Users/Joan/inhouseRepos/GaitiLabToolBox
+# Container or conda environment used:
+# Script Description/Purpose:
+# Notes:
+# ===============================================================================
+# Setup environment ---------------------------------------
+# Unload all previously loaded packages + remove previous environment
+rm(list = ls(all = TRUE))
+box::purge_cache()
+pacman::p_unload()
+# Setup options
+# box.path can be a vector if there are multiple variables
+options(box.path = c(file.path(Sys.getenv("GLTB"), "modules")))
+
+# Load libraries
+pacman::p_load(data.table, tidyverse, stringr, duckplyr, logger, glue)
+box::use(
+    base/templateScript[BasicArgumentParser, SetupScript, SetWd, LogSession]
+)
+# Sets wd based on .git location
+SetWd()
+
+# Define input arguments when running from bash
+parser <- BasicArgumentParser(description = "")
+# Add more arguments, use parser$add_argument()
+params <- parser$parse_args()
+
+if (interactive()) {
+    # Provide arguments here for local runs
+    params$output_dir <- here::here("07_output")
+    params$log_path <- NULL
+}
+params <- SetupScript(params)
+
+# ---- Function(s) ----
+
+# ---- Config ----
+# ===============================================================================
+
+# ---- Load data ----
+
+# ---- Analysis ----
+
+
+# ===============================================================================
+
+log_info("Finished")
+LogSession(params)
+```
+
+## \[RECOMMENDED\] Installing ptpython for Python (H4H/local)
+
+See: https://github.com/prompt-toolkit/ptpython
+
+1.  Open a terminal
+2.  Install ptpython: `pipx install ptpython`
+
+## \[REQUIRED\] Installing R-packages (local)
+
+``` shell
+# ensure you activated your conda/mamba/micromamba environment
+# micromamba activate base
+PREFIX_MOUNT_DIR=""
+# NOTE: modify accordingly if you use your own cloned version
+Rscript "${PREFIX_MOUNT_DIR}/gaitigroup/Pipelines/GaitiLabToolBox/setup/setupRLocal.R"
+```

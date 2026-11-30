@@ -1,52 +1,54 @@
 # Git & GitHub
 
-The secions [Basic Rules](#basic-rules) and [Formatting Rules](Formatting Rules) have been copied (and adapted) from [luismts/GitCommitBestPractices.md](https://gist.github.com/luismts/495d982e8c5b1a0ced4a57cf3d93cf60)
+The secions [Basic Rules](#basic-rules) and [Formatting Rules](Formatting%20Rules) have been copied (and adapted) from [luismts/GitCommitBestPractices.md](https://gist.github.com/luismts/495d982e8c5b1a0ced4a57cf3d93cf60)
 
-## Basic Rules
+## Basic Rules {#basic-rules}
+
 ### Commit Related Changes
-A commit should be a wrapper for related changes. For example, fixing two different bugs should produce two separate commits. Small commits make it easier for other developers to understand the changes and roll them back if something went wrong.
-With tools like the staging area and the ability to stage only parts of a file, Git makes it easy to create very granular commits.
+
+A commit should be a wrapper for related changes. For example, fixing two different bugs should produce two separate commits. Small commits make it easier for other developers to understand the changes and roll them back if something went wrong. With tools like the staging area and the ability to stage only parts of a file, Git makes it easy to create very granular commits.
 
 ### Commit Often
+
 Committing often keeps your commits small and, again, helps you commit only related changes. Moreover, it allows you to share your code more frequently with others. That way it‘s easier for everyone to integrate changes regularly and avoid having merge conflicts. Having large commits and sharing them infrequently, in contrast, makes it hard to solve conflicts.
 
 ### Don't Commit Half-Done Work
-You should only commit code when a logical component is completed.
-Split a feature‘s implementation into logical chunks that can be completed quickly so that you can commit often. If you‘re tempted to commit just because you need a clean working copy (to check out a branch, pull in changes, etc.) consider using Git‘s «Stash» feature instead.
+
+You should only commit code when a logical component is completed. Split a feature‘s implementation into logical chunks that can be completed quickly so that you can commit often. If you‘re tempted to commit just because you need a clean working copy (to check out a branch, pull in changes, etc.) consider using Git‘s «Stash» feature instead.
 
 ### Test Your Code Before You Commit
+
 Resist the temptation to commit something that you «think» is completed. Test it thoroughly to make sure it really is completed and has no side effects (as far as one can tell). While committing half-baked things in your local repository only requires you to forgive yourself, having your code tested is even more important when it comes to pushing/sharing your code with others.
 
 ### Write Good Commit Messages
-Begin your message with a short summary of your changes (up to 50 characters as a guideline). Separate it from
-the following body by including a blank line. The body of your message should provide detailed answers to the following questions:
-– What was the motivation for the change? – How does it differ from the previous
-implementation?
-Use the imperative, present tense («change», not «changed» or «changes») to be consistent with generated messages from commands like git merge.
-Having your files backed up on a remote server is a nice side effect of having a version control system. But you should not use your VCS like it was a backup system. When doing version control, you should pay attention to committing semantically (see «related changes») - you shouldn‘t just cram in files.
+
+Begin your message with a short summary of your changes (up to 50 characters as a guideline). Separate it from the following body by including a blank line. The body of your message should provide detailed answers to the following questions: – What was the motivation for the change? – How does it differ from the previous implementation? Use the imperative, present tense («change», not «changed» or «changes») to be consistent with generated messages from commands like git merge. Having your files backed up on a remote server is a nice side effect of having a version control system. But you should not use your VCS like it was a backup system. When doing version control, you should pay attention to committing semantically (see «related changes») - you shouldn‘t just cram in files.
 
 ### Use Branches
+
 Branching is one of Git‘s most powerful features - and this is not by accident: quick and easy branching was a central requirement from day one. Branches are the perfect tool to help you avoid mixing up different lines of development. You should use branches extensively in your development workflows: for new features, bug fixes, ideas...
 
 ## Formatting Rules
 
-- Capitalized, short __(50 chars or less)__ summary
+- Capitalized, short **(50 chars or less)** summary
 
-- More detailed explanatory text, if necessary.  __Wrap it to about 72 characters__.  In some contexts, the first line is treated as the subject of an email and the rest of the text as the body.  The blank line separating the summary from the body is critical (unless you omit the body entirely); tools like rebase can get confused if you run the two together.
+- More detailed explanatory text, if necessary. **Wrap it to about 72 characters**. In some contexts, the first line is treated as the subject of an email and the rest of the text as the body. The blank line separating the summary from the body is critical (unless you omit the body entirely); tools like rebase can get confused if you run the two together.
 
-- __Always leave the second line blank.__
+- **Always leave the second line blank.**
 
-- Write your commit message in the imperative: "Fix bug" and not "Fixed bug" or "Fixes bug."  This convention matches up with commit messages generated by commands like git merge and git revert.
+- Write your commit message in the imperative: "Fix bug" and not "Fixed bug" or "Fixes bug." This convention matches up with commit messages generated by commands like git merge and git revert.
 
 - Further paragraphs come after blank lines.
-    - Bullet points are okay, too
-    - Typically a hyphen or asterisk is used for the bullet, preceded by a single space, with blank lines in between, but conventions vary here
-    - Use a hanging indent
+
+  - Bullet points are okay, too
+  - Typically a hyphen or asterisk is used for the bullet, preceded by a single space, with blank lines in between, but conventions vary here
+  - Use a hanging indent
+
 - If the commit fixes a GitHub issue include `Fixes #<issue-number>`. This will ensure that the issue is automatically closed when the commit is merged into main.
 
 ### Examples of good practice
 
-__Example 1__ (no description, only summary)
+**Example 1** (no description, only summary)
 
 ```
   commit 3114a97ba188895daff4a3d337b2c73855d4632d
@@ -56,7 +58,8 @@ __Example 1__ (no description, only summary)
     Update default policies for KVM guest PIT & RTC timers
 ```
 
-__Example 2__ (description as bullet points)
+**Example 2** (description as bullet points)
+
 ```
   commit ae878fc8b9761d099a4145617e4a48cbeb390623
   Author: [removed]
@@ -71,7 +74,7 @@ __Example 2__ (description as bullet points)
      - Allow for destruction of an instance while leaving the domain
 ```
 
-__Example 3__ (description as plain text)
+**Example 3** (description as plain text)
 
 ```
   commit 31336b35b4604f70150d0073d77dbf63b9bf7598
