@@ -38,7 +38,7 @@ book:
   - part: "Omics Analyses"
     chapters:
     - chapters/omics_analyses/overview.qmd
-    - chapters/omics_analyses/seurat_sc_tutorial.qmd
+    - chapters/omics_analyses/seurat_sc_tutorial/seurat_sc_tutorial.qmd
 
 
 
@@ -48,6 +48,9 @@ format:
     callout-appearance: simple
     theme:
       - style/styles.scss
+    code-fold: true
+    code-summary: "Show the code"
+    toc: true
 
 knitr:
   opts_chunk:

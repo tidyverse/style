@@ -1,11 +1,9 @@
 ---
 title: "Gaiti Lab tutorial: Analysing single-cell data using Seurat"
 date: "`r Sys.Date()`"
-output: 
-  html_document:
-    theme: journal
-    code_folding: hide
-    toc: true
+output:
+    html:
+        toc: true
 ---
 
 ## Introduction
@@ -24,7 +22,7 @@ The data is of scRNA-seq data from a study of hematopoietic bone marrow cells fr
 
 To begin, we will load the necessary libraries and set up the environment for our analysis. Please make sure you have the following packages installed: `Seurat`, `SeuratObject`, `Matrix`, `readr`, `dplyr`, `sctransform`, `usethis`, `stringr`, `networkD3`, `devtools`, `BiocManager` from CRAN, `DropletUtils`, `biomaRt`, `SingleR`, `celldex`, `scater` from Bioconductor, and `singleCellNet` from their Git repo. If you are running this tutorial on a Mac, please make sure that you have Xcode installed, as some of the packages require compilation. You can install Xcode from the App Store or by running `xcode-select --install` in the terminal.
 
-To make sure you have all the necessary packages installed, you can run the following code OR you can use the Dockerfile provided to build the environment needed. We recommend to use the Dockerfile, as the manual R installation of the packages can result in errors depending on your system configuration.
+To make sure you have all the necessary packages installed, you can run the following code OR you can use the [Dockerfile](chapters/omics_analyses/seurat_sc_tutorial/Dockerfile) provided to build the environment needed. We recommend to use the Dockerfile, as the manual R installation of the packages can result in errors depending on your system configuration.
 
 ```{r wd, include=FALSE}
 library(knitr)
@@ -517,7 +515,7 @@ Using the Sankey plot, we can assess which cell types are concordant between the
 
 ```{r sankey_step1, message=FALSE, warning=FALSE}
 # Create a data frame with the cell type assignments from both methods
-cell_matches <- data.frame(singler_immgen = tbm_merged$singler_immgen, 
+cell_matches <- data.frame(singler_immgen = tbm_merged$singler_immgen,
                            singlecellnet = tbm_merged$singlecellnet)
 
 # Create a new column that combines the two cell type assignments into a single string
@@ -546,7 +544,7 @@ stream_frame <- data.frame(source = str_trim(str_split_fixed(cell_match_grouping
 **INSTRUCTION:** Create a `nodes` table containing the labels from each annotation method. Keep the SingleR and SingleCellNet nodes separate, even when they have identical names. Then use `match()` to assign each source and target its node index. Subtract 1 because `networkD3` uses indices starting at 0. Finally, use `sankeyNetwork()` to draw the diagram, with link widths determined by `value`.
 
 ```{r sankey_step4, message=FALSE, warning=FALSE}
-nodes <- data.frame(name = c(as.character(stream_frame$source), as.character(stream_frame$target)) 
+nodes <- data.frame(name = c(as.character(stream_frame$source), as.character(stream_frame$target))
                     %>% unique())
 
 stream_frame$IDsource <- match(stream_frame$source, nodes$name) - 1
